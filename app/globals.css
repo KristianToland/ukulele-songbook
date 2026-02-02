@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FFFAF9;
+  --foreground: #1f2937;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1F1B19;
+    --foreground: #F5F0ED;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Loading animations */
+@keyframes strum {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes string-vibrate-1 {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-0.5px); }
+  75% { transform: translateX(0.5px); }
+}
+
+@keyframes string-vibrate-2 {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(0.5px); }
+  75% { transform: translateX(-0.5px); }
+}
+
+.animate-strum {
+  animation: strum 0.8s ease-in-out infinite;
+}
+
+.animate-string-1 {
+  animation: string-vibrate-1 0.1s ease-in-out infinite;
+}
+
+.animate-string-2 {
+  animation: string-vibrate-2 0.08s ease-in-out infinite;
+}
+
+.animate-string-3 {
+  animation: string-vibrate-1 0.12s ease-in-out infinite;
+}
